@@ -1,17 +1,499 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>test</title>
-  </head>
-  <body>
-    <h1>我的學號是105225589</h1>
-    <h2>我的名字是韓梓豪</h2>
-    <a href="http://www.google.com"><h1>google搜尋</h1></a>
-    <br />
-    <a href="http://www.google.com" target="_blank" rel="noopener noreferrer"
-      ><h1>Google</h1></a
-    >
-  </body>
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人生活資訊儀表板 | Personal Dashboard</title>
+  <!-- 輕量化 QR Code 產生器函式庫 (cdnjs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <button class="brand-btn" data-tab="home" aria-label="回到首頁">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">Personal Dashboard</span>
+      </button>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="切換選單">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-tab="home">🏠 首頁</button>
+        <button class="nav-btn" data-tab="weather">⛅ 天氣資訊</button>
+        <button class="nav-btn" data-tab="calculator">🧮 計算工具</button>
+        <button class="nav-btn" data-tab="clock">⏱️ 時間工具</button>
+        <button class="nav-btn" data-tab="qrcode">📱 QR Code</button>
+        <button class="nav-btn" data-tab="random">🎲 隨機工具</button>
+        <button class="nav-btn" data-tab="calendar">📅 個人行事曆</button>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深色或明亮模式" title="切換主題">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-container">
+
+    <!-- ==================== 0. 首頁 (Home) ==================== -->
+    <section id="tab-home" class="tab-content active">
+      <!-- 個人風景照展示卡片 -->
+      <div class="card hero-photo-card">
+        <div class="photo-frame">
+          <img src="./images/main-photo.jpg" alt="個人風景照片" id="heroPhoto" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22450%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23131b2e%22/><text x=%2250%25%22 y=%2248%25%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2220%22 text-anchor=%22middle%22>請將風景照放入 images/main-photo.jpg</text><text x=%2250%25%22 y=%2256%25%22 fill=%22%2364748b%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>支援自動等比例完整顯示 (object-fit: contain)</text></svg>';">
+        </div>
+        <div class="photo-caption">
+          <span class="photo-title">📍 Tree alone dark evening</span>
+          <span class="photo-location">學號：105225589</span>
+        </div>
+      </div>
+
+      <!-- 歡迎資訊與即時時間卡片 -->
+      <div class="home-status-grid">
+        <div class="card welcome-card">
+          <p class="welcome-badge">WELCOME BACK</p>
+          <h1 id="welcomeGreeting">歡迎來到個人資訊儀表板</h1>
+          <p class="welcome-sub">整合天氣預報、日常計算、時間管理與生活小工具的一站式數位空間。</p>
+        </div>
+
+        <div class="card home-clock-card">
+          <div class="home-date" id="homeDate">載入日期中...</div>
+          <div class="home-time" id="homeClock">00:00:00</div>
+          <div class="home-timezone" id="homeTimezone">偵測當地時區中...</div>
+        </div>
+      </div>
+
+      <!-- 五大功能導覽入口（附帶行事曆快速入口） -->
+      <div class="section-header">
+        <h2>快速功能導覽</h2>
+      </div>
+      <div class="portal-grid">
+        <div class="card portal-card" data-tab="weather">
+          <div class="portal-icon">⛅</div>
+          <h3>天氣資訊</h3>
+          <p>即時氣溫、體感溫度、降雨機率與未來五日天氣預報。</p>
+        </div>
+        <div class="card portal-card" data-tab="calculator">
+          <div class="portal-icon">🧮</div>
+          <h3>計算工具</h3>
+          <p>四則運算、BMI 健康評估、單位換算與即時匯率查詢。</p>
+        </div>
+        <div class="card portal-card" data-tab="clock">
+          <div class="portal-icon">⏱️</div>
+          <h3>時間工具</h3>
+          <p>當地標準時鐘、精準分段碼表與自訂倒數計時器。</p>
+        </div>
+        <div class="card portal-card" data-tab="qrcode">
+          <div class="portal-icon">📱</div>
+          <h3>QR Code 產生器</h3>
+          <p>將網址或純文字快速轉換為高畫質 QR Code 並下載。</p>
+        </div>
+        <div class="card portal-card" data-tab="random">
+          <div class="portal-icon">🎲</div>
+          <h3>隨機工具</h3>
+          <p>區間亂數產生器、名單抽籤與日常選擇困難決策器。</p>
+        </div>
+        <div class="card portal-card" data-tab="calendar">
+          <div class="portal-icon">📅</div>
+          <h3>個人行事曆</h3>
+          <p>月曆檢視與本機端行程紀錄，隨時規劃每日待辦事項。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. 天氣資訊 (Weather) ==================== -->
+    <section id="tab-weather" class="tab-content">
+      <div class="section-header">
+        <h2>⛅ 天氣資訊</h2>
+        <div class="weather-controls">
+          <select id="citySelect" class="form-control">
+            <option value="25.0330,121.5654,台北 (台灣)">台灣 - 台北</option>
+            <option value="24.1477,120.6736,台中 (台灣)">台灣 - 台中</option>
+            <option value="22.6273,120.3014,高雄 (台灣)">台灣 - 高雄</option>
+            <option value="23.9739,121.6015,花蓮 (台灣)">台灣 - 花蓮</option>
+            <option value="35.6762,139.6503,東京 (日本)">日本 - 東京</option>
+            <option value="26.2124,127.6809,那霸 (沖繩)">日本 - 沖繩</option>
+            <option value="51.5072,-0.1276,倫敦 (英國)">英國 - 倫敦</option>
+            <option value="40.7128,-74.0060,紐約 (美國)">美國 - 紐約</option>
+          </select>
+          <div class="weather-search-box">
+            <input type="text" id="customCityInput" class="form-control" placeholder="輸入城市名稱 (如: Tainan, Osaka)">
+            <button id="searchCityBtn" class="btn btn-primary">搜尋</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="weatherStatus" class="status-banner hidden"></div>
+
+      <div class="card weather-current-card" id="weatherCurrentCard">
+        <div class="weather-main-info">
+          <div class="weather-icon-large" id="weatherIcon">⛅</div>
+          <div>
+            <h3 id="weatherCityName">台北 (台灣)</h3>
+            <p class="weather-desc" id="weatherDesc">載入天氣資料中...</p>
+          </div>
+        </div>
+        <div class="weather-temp-group">
+          <div class="weather-temp" id="weatherTemp">--°C</div>
+          <div class="weather-details">
+            <span>體感溫度：<strong id="weatherApparent">--°C</strong></span>
+            <span>降雨機率：<strong id="weatherRainProb">--%</strong></span>
+            <span>相對濕度：<strong id="weatherHumidity">--%</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>未來 5 日天氣預報</h3>
+      </div>
+      <div class="forecast-grid" id="weatherForecastGrid">
+        <!-- 由 weather.js 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 2. 計算工具 (Calculator) ==================== -->
+    <section id="tab-calculator" class="tab-content">
+      <div class="section-header">
+        <h2>🧮 多功能計算工具</h2>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-subtab="calc-basic">一般計算機</button>
+        <button class="sub-tab-btn" data-subtab="calc-bmi">BMI 計算</button>
+        <button class="sub-tab-btn" data-subtab="calc-unit">單位換算</button>
+        <button class="sub-tab-btn" data-subtab="calc-currency">匯率換算</button>
+      </div>
+
+      <!-- 2-1 一般計算機 -->
+      <div id="subtab-calc-basic" class="sub-tab-content active">
+        <div class="card calc-wrapper">
+          <div class="calc-display">
+            <div class="calc-history" id="calcHistory"></div>
+            <div class="calc-screen" id="calcScreen">0</div>
+          </div>
+          <div class="calc-keypad">
+            <button class="calc-btn btn-muted" data-action="clear">AC</button>
+            <button class="calc-btn btn-muted" data-action="backspace">⌫</button>
+            <button class="calc-btn btn-muted" data-action="percent">%</button>
+            <button class="calc-btn btn-operator" data-value="/">÷</button>
+
+            <button class="calc-btn" data-value="7">7</button>
+            <button class="calc-btn" data-value="8">8</button>
+            <button class="calc-btn" data-value="9">9</button>
+            <button class="calc-btn btn-operator" data-value="*">×</button>
+
+            <button class="calc-btn" data-value="4">4</button>
+            <button class="calc-btn" data-value="5">5</button>
+            <button class="calc-btn" data-value="6">6</button>
+            <button class="calc-btn btn-operator" data-value="-">−</button>
+
+            <button class="calc-btn" data-value="1">1</button>
+            <button class="calc-btn" data-value="2">2</button>
+            <button class="calc-btn" data-value="3">3</button>
+            <button class="calc-btn btn-operator" data-value="+">+</button>
+
+            <button class="calc-btn span-2" data-value="0">0</button>
+            <button class="calc-btn" data-value=".">.</button>
+            <button class="calc-btn btn-primary" data-action="equals">=</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2 BMI 計算 -->
+      <div id="subtab-calc-bmi" class="sub-tab-content">
+        <div class="card tool-card">
+          <h3>BMI 身體質量指數計算</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bmiHeight">身高 (cm)</label>
+              <input type="number" id="bmiHeight" class="form-control" placeholder="例如：170" min="1" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="bmiWeight">體重 (kg)</label>
+              <input type="number" id="bmiWeight" class="form-control" placeholder="例如：65" min="1" step="0.1">
+            </div>
+          </div>
+          <button id="calcBmiBtn" class="btn btn-primary">計算 BMI</button>
+          <div id="bmiResultBox" class="result-box hidden">
+            <div class="result-value" id="bmiValue">--</div>
+            <div class="result-badge" id="bmiCategory">--</div>
+            <p class="result-note">參考標準（衛福部成人標準）：過輕 &lt; 18.5 ｜ 正常 18.5～24 ｜ 過重 24～27 ｜ 肥胖 ≥ 27</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-3 單位換算 -->
+      <div id="subtab-calc-unit" class="sub-tab-content">
+        <div class="card tool-card">
+          <h3>常用單位換算</h3>
+          <div class="form-group">
+            <label for="unitCategory">換算類別</label>
+            <select id="unitCategory" class="form-control">
+              <option value="length">長度 (公分 / 公尺 / 公里 / 英吋 / 英尺)</option>
+              <option value="weight">重量 (公克 / 公斤 / 磅 / 盎司)</option>
+              <option value="temp">溫度 (攝氏 °C / 華氏 °F / 克氏 K)</option>
+            </select>
+          </div>
+          <div class="unit-converter-row">
+            <div class="form-group">
+              <input type="number" id="unitInputVal" class="form-control" value="1" step="any">
+              <select id="unitFrom" class="form-control"></select>
+            </div>
+            <div class="unit-arrow">⇄</div>
+            <div class="form-group">
+              <input type="text" id="unitOutputVal" class="form-control" readonly>
+              <select id="unitTo" class="form-control"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-4 匯率換算 -->
+      <div id="subtab-calc-currency" class="sub-tab-content">
+        <div class="card tool-card">
+          <h3>即時匯率換算</h3>
+          <div class="unit-converter-row">
+            <div class="form-group">
+              <label for="currencyAmount">金額</label>
+              <input type="number" id="currencyAmount" class="form-control" value="100" min="0" step="any">
+              <select id="currencyFrom" class="form-control">
+                <option value="TWD" selected>TWD - 新台幣</option>
+                <option value="USD">USD - 美元</option>
+                <option value="JPY">JPY - 日圓</option>
+                <option value="EUR">EUR - 歐元</option>
+                <option value="GBP">GBP - 英鎊</option>
+                <option value="KRW">KRW - 韓元</option>
+                <option value="CNY">CNY - 人民幣</option>
+                <option value="HKD">HKD - 港幣</option>
+              </select>
+            </div>
+            <button id="swapCurrencyBtn" class="btn btn-secondary" title="交換幣別">⇄</button>
+            <div class="form-group">
+              <label for="currencyResult">換算結果</label>
+              <input type="text" id="currencyResult" class="form-control" readonly placeholder="計算中...">
+              <select id="currencyTo" class="form-control">
+                <option value="TWD">TWD - 新台幣</option>
+                <option value="USD" selected>USD - 美元</option>
+                <option value="JPY">JPY - 日圓</option>
+                <option value="EUR">EUR - 歐元</option>
+                <option value="GBP">GBP - 英鎊</option>
+                <option value="KRW">KRW - 韓元</option>
+                <option value="CNY">CNY - 人民幣</option>
+                <option value="HKD">HKD - 港幣</option>
+              </select>
+            </div>
+          </div>
+          <p class="api-meta" id="currencyUpdateInfo">匯率資料載入中...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 時間工具 (Clock) ==================== -->
+    <section id="tab-clock" class="tab-content">
+      <div class="section-header">
+        <h2>⏱️ 時間工具</h2>
+      </div>
+
+      <!-- 當地標準時間 -->
+      <div class="card clock-hero-card">
+        <div class="clock-date-display" id="toolDateDisplay">--</div>
+        <div class="clock-time-display" id="toolTimeDisplay">00:00:00</div>
+        <div class="clock-tz-display" id="toolTzDisplay">--</div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- 碼表 -->
+        <div class="card tool-card">
+          <h3>⏲️ 碼表 (Stopwatch)</h3>
+          <div class="timer-readout" id="stopwatchDisplay">00:00:00.00</div>
+          <div class="btn-group">
+            <button id="swStartBtn" class="btn btn-primary">開始</button>
+            <button id="swLapBtn" class="btn btn-secondary" disabled>計圈</button>
+            <button id="swResetBtn" class="btn btn-danger">重設</button>
+          </div>
+          <ul id="swLapList" class="lap-list"></ul>
+        </div>
+
+        <!-- 倒數計時器 -->
+        <div class="card tool-card">
+          <h3>⏳ 倒數計時器 (Countdown)</h3>
+          <div class="timer-inputs" id="cdInputGroup">
+            <div class="time-input-item">
+              <input type="number" id="cdHours" class="form-control" value="0" min="0" max="99">
+              <span>時</span>
+            </div>
+            <div class="time-input-item">
+              <input type="number" id="cdMinutes" class="form-control" value="5" min="0" max="59">
+              <span>分</span>
+            </div>
+            <div class="time-input-item">
+              <input type="number" id="cdSeconds" class="form-control" value="0" min="0" max="59">
+              <span>秒</span>
+            </div>
+          </div>
+          <div class="timer-readout" id="countdownDisplay">00:05:00</div>
+          <div class="btn-group">
+            <button id="cdStartBtn" class="btn btn-primary">開始</button>
+            <button id="cdPauseBtn" class="btn btn-secondary" disabled>暫停</button>
+            <button id="cdResetBtn" class="btn btn-danger">重設</button>
+          </div>
+          <p id="cdMessage" class="status-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. QR Code 產生器 ==================== -->
+    <section id="tab-qrcode" class="tab-content">
+      <div class="section-header">
+        <h2>📱 QR Code 產生器</h2>
+      </div>
+
+      <div class="card tool-card qr-card">
+        <div class="form-group">
+          <label for="qrTextInput">輸入網址或純文字內容</label>
+          <textarea id="qrTextInput" class="form-control" rows="3" placeholder="例如：https://github.com 或任何想分享的文字..."></textarea>
+        </div>
+        <div class="btn-group">
+          <button id="generateQrBtn" class="btn btn-primary">產生 QR Code</button>
+          <button id="clearQrBtn" class="btn btn-secondary">清除內容</button>
+        </div>
+
+        <div id="qrOutputArea" class="qr-output-area hidden">
+          <div id="qrCanvasContainer" class="qr-box"></div>
+          <button id="downloadQrBtn" class="btn btn-success">⬇️ 下載 QR Code 圖片 (PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 隨機工具 (Random Tools) ==================== -->
+    <section id="tab-random" class="tab-content">
+      <div class="section-header">
+        <h2>🎲 隨機與決策工具</h2>
+      </div>
+
+      <div class="three-col-grid">
+        <!-- 1. 隨機數字 -->
+        <div class="card tool-card">
+          <h3>🔢 隨機數字產生器</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="randMin">最小值</label>
+              <input type="number" id="randMin" class="form-control" value="1">
+            </div>
+            <div class="form-group">
+              <label for="randMax">最大值</label>
+              <input type="number" id="randMax" class="form-control" value="100">
+            </div>
+          </div>
+          <button id="genRandNumBtn" class="btn btn-primary full-width">產生數字</button>
+          <div class="random-result-box">
+            <span id="randNumResult">?</span>
+          </div>
+        </div>
+
+        <!-- 2. 名單抽籤 -->
+        <div class="card tool-card">
+          <h3>🎟️ 名單抽籤</h3>
+          <div class="form-group">
+            <label for="drawListInput">輸入名單（每行一個名字或項目）</label>
+            <textarea id="drawListInput" class="form-control" rows="5" placeholder="王小明&#10;李小華&#10;陳大同&#10;林美玲"></textarea>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="removeWinnerCheck">
+            <label for="removeWinnerCheck">抽出後從名單移除（不重複抽取）</label>
+          </div>
+          <button id="drawLotBtn" class="btn btn-primary full-width">開始抽籤</button>
+          <div class="random-result-box">
+            <span id="drawLotResult">等待抽籤</span>
+          </div>
+        </div>
+
+        <!-- 3. 隨機選擇器 -->
+        <div class="card tool-card">
+          <h3>🧭 選擇困難決策器</h3>
+          <div class="form-group">
+            <label for="choiceListInput">輸入選項（每行一項，或用逗號分隔）</label>
+            <textarea id="choiceListInput" class="form-control" rows="5" placeholder="牛肉麵&#10;日式拉麵&#10;健康水煮餐&#10;義大利麵"></textarea>
+          </div>
+          <div class="preset-tags">
+            <button type="button" class="tag-btn" data-preset="food">🍱 今天吃什麼</button>
+            <button type="button" class="tag-btn" data-preset="weekend">🏞️ 週末去哪裡</button>
+          </div>
+          <button id="pickChoiceBtn" class="btn btn-primary full-width">幫我決定！</button>
+          <div class="random-result-box">
+            <span id="pickChoiceResult">等待決定</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 個人行事曆 (Calendar) ==================== -->
+    <section id="tab-calendar" class="tab-content">
+      <div class="section-header">
+        <h2>📅 個人行事曆</h2>
+        <span class="storage-badge">💾 資料儲存於本機瀏覽器 (LocalStorage)</span>
+      </div>
+
+      <div class="calendar-layout">
+        <!-- 月曆主體 -->
+        <div class="card calendar-card">
+          <div class="calendar-header">
+            <button id="prevMonthBtn" class="btn btn-secondary">◀ 上個月</button>
+            <h3 id="calendarMonthTitle">2026年 12月</h3>
+            <button id="nextMonthBtn" class="btn btn-secondary">下個月 ▶</button>
+          </div>
+          <div class="calendar-weekdays">
+            <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+          </div>
+          <div class="calendar-days" id="calendarDaysGrid">
+            <!-- 由 calendar.js 動態生成 -->
+          </div>
+        </div>
+
+        <!-- 當日事項管理面板 -->
+        <div class="card event-panel-card">
+          <h3 id="selectedDateTitle">選擇日期查看行程</h3>
+          <form id="eventForm" class="event-form">
+            <input type="hidden" id="editEventId">
+            <div class="form-group">
+              <label for="eventTimeInput">時間（選填）</label>
+              <input type="time" id="eventTimeInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="eventTitleInput">事項內容</label>
+              <input type="text" id="eventTitleInput" class="form-control" placeholder="例如：讀書計畫、運動 30 分鐘..." required>
+            </div>
+            <div class="btn-group">
+              <button type="submit" id="saveEventBtn" class="btn btn-primary">新增事項</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">取消編輯</button>
+            </div>
+          </form>
+
+          <hr class="divider">
+          <h4>當日已排定事項</h4>
+          <ul id="eventList" class="event-list">
+            <li class="empty-event">尚無排定事項</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Personal Dashboard &copy; <span id="footerYear">2026</span> | 靜態網站架構・支援 GitHub Pages 部署</p>
+  </footer>
+
+  <!-- 模組化 JavaScript 檔案 -->
+  <script src="./js/main.js"></script>
+  <script src="./js/weather.js"></script>
+  <script src="./js/calculator.js"></script>
+  <script src="./js/clock.js"></script>
+  <script src="./js/qrcode.js"></script>
+  <script src="./js/random.js"></script>
+  <script src="./js/calendar.js"></script>
+</body>
 </html>
